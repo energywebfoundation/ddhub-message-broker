@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Quarkus-2.16-4695eb" alt="quarkus" />
   <img src="https://img.shields.io/badge/NATS-JetStream-27aae1" alt="nats" />
   <img src="https://img.shields.io/badge/MongoDB-Panache-47a248" alt="mongodb" />
-  <img src="https://img.shields.io/badge/licence-GPL--3.0-8a8a8a" alt="licence" />
+  <img src="https://img.shields.io/badge/licence-AGPL--3.0-8a8a8a" alt="licence" />
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 
 ---
 
-## What This Is
+## Brief Description
 
 The **Energy Web Digital Spine (EWDS)** is Energy Web's decentralised, credential-governed and privacy-preserving data exchange for multi-party markets. It provides a blockchain-enhanced, event-driven communication backbone through which each participating organisation (a *participant*) exchanges data securely and interoperably with its counterparts. Instead of maintaining point-to-point integrations, each participant connects once and reaches every authorised counterparty. No central authority holds or controls all business-critical data: each participant manages and takes responsibility for the data it sends and receives, so there is no single point of risk or failure.
 
@@ -38,7 +38,7 @@ The **EWDS Message Broker (EWDS MB)** is the second main EWDS repository and the
 
 > **On naming.** The code still carries the product's earlier name, DDHub (and DSB on the gateway side). The Java package is `org.energyweb.ddhub`, the container image is `ddhub-messagebroker`, the Swagger UI title defaults to `DDHub Message Broker`, and recipients are passed in fields called `fqcn` and `fqcns` even though they hold DIDs. In the EWDS Client Gateway, the broker URL is set with `DSB_BASE_URL`. This README uses the EWDS names for components and the code names for anything you type.
 
-## Where It Fits In EWDS
+## EWDS Architecture and Role of EWDS Message Broker
 
 ```mermaid
 flowchart LR
@@ -74,7 +74,7 @@ flowchart LR
 
 The broker relies on EWDS Authentication to verify every token. It reads the caller's `did` and `roles` claims from the forwarded JWT without checking the token's signature again, then applies its own role rules to each endpoint. Deploy it so that it is reachable only through EWDS Authentication, never directly.
 
-### The Components Around The Broker
+### EWDS Supporting Services and Infrastructure
 
 | Component | Repository | What it does for the broker |
 |-----------|------------|-----------------------------|
@@ -84,7 +84,7 @@ The broker relies on EWDS Authentication to verify every token. It reads the cal
 | **SSI-Hub DID Authentication Library** | [`passport-did-auth`](https://github.com/energywebfoundation/passport-did-auth) | The Passport.js strategy that EWDS Authentication uses to verify a gateway's DID login. |
 | **SSI-Hub Switchboard** | [`switchboard-dapp`](https://github.com/energywebfoundation/switchboard-dapp) | The web interface where organisations govern their namespaces, applications and roles, including the roles the broker's rules check, and where issuers approve role requests. |
 | **Energy Web Credentials** and **DID Registry** | [`ew-credentials`](https://github.com/energywebfoundation/ew-credentials), [`ew-did-registry`](https://github.com/energywebfoundation/ew-did-registry) | Core libraries and smart contracts for DIDs, claims, revocation and credential verification. |
-| **Energy Web Chain** | Not a repository | EWC mainnet and the Volta testnet, where the ENS registry and identity contracts are deployed and indexed by the SSI-Hub. |
+| **Energy Web Chain** | Not a repository | EWC mainnet and the Volta testnet, where the ENS registry and identity contracts are deployed and indexed by the SSI-Hub. Multi-chain infrastructure interoperability development is under way. |
 
 ## How A Request Is Authorised
 
@@ -154,7 +154,7 @@ Files take the same route. `POST /messages/upload` (or `/messages/uploadc` for c
 
 ## Core Concepts
 
-| Concept | What it is |
+| Concept | Description |
 |---------|------------|
 | **Channel** | A participant's inbox on the broker: a JetStream stream named after its DID, with one subject per topic, and a second `keys_` stream for symmetric keys. It is created by `POST /channel/initExtChannel`, which also records the caller's roles. A broker channel is not the same thing as a Client Gateway channel, which is a local configuration on the gateway. |
 | **Topic** | A versioned payload schema stored in MongoDB. Each topic has a name, an `owner` application namespace ending in `.ewc`, tags and semantic versions. Schema types are JSON Schema (`JSD7`), XML Schema (`XSD6`), `XML`, `CSV` and `TSV`. Deleting a topic or version is a soft delete. |
@@ -374,4 +374,4 @@ Pull requests are welcome. Branch from `dev` and target `dev` with your pull req
 
 ## Licence
 
-Owned by Energy Web AG. Licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
+Owned by Energy Web AG. Licensed under the GNU Affero General Public License v3.0. See [LICENSE](LICENSE).
